@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imageguard"
+version = "0.1.0"
+description = "Validate images before AI pipelines"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["image", "validation", "quality", "ai", "pipeline", "ocr", "machine-learning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "opencv-python>=4.8",
+    "numpy>=1.24",
+    "scikit-image>=0.21",
+]
+
+[project.optional-dependencies]
+url = ["requests>=2.28"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+]
+
+[project.urls]
+Homepage = "https://github.com/vipul510-web/imageguard"
+Repository = "https://github.com/vipul510-web/imageguard"
+"Bug Tracker" = "https://github.com/vipul510-web/imageguard/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["imageguard*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+ignore_missing_imports = true
